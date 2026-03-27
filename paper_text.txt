@@ -1,0 +1,2434 @@
+
+===PAGE 1===
+IEEE TRANSACTIONS ON COMMUNICATIONS, VOL. 70, NO. 8, AUGUST 2022 5629
+STAR-RIS Aided NOMA in Multicell Networks:
+A General Analytical Framework With Gamma
+Distributed Channel Modeling
+Ziyi Xie , Student Member , IEEE, Wenqiang Yi , Member , IEEE, Xuanli Wu , Member , IEEE,
+Yuanwei Liu , Senior Member , IEEE, and Arumugam Nallanathan , Fellow, IEEE
+Abstract— The simultaneously transmitting and reﬂecting
+reconﬁgurable intelligent surface (STAR-RIS) is capable of pro-
+viding full-space coverage of smart radio environments. This
+work investigates STAR-RIS aided downlink non-orthogonal
+multiple access (NOMA) multi-cell networks, where the energy
+of incident signals at STAR-RISs is split into two portions for
+transmitting and reﬂecting. We ﬁrst propose a ﬁtting method
+to model the distribution of composite small-scale fading power
+as the tractable Gamma distribution. Then, a uniﬁed analytical
+framework based on stochastic geometry is provided to capture
+the random locations of RIS-RISs, base stations (BSs), and
+user equipments (UEs). Based on this framework, we derive
+the coverage probability and ergodic rate of both the typical
+UE and the connected UE. In particular, we obtain closed-form
+expressions of the coverage probability in interference-limited
+scenarios. We also deduce theoretical expressions in conventional
+RIS aided networks for comparison. The analytical results show
+that optimal energy splitting coefﬁcients of STAR-RISs exist
+to simultaneously maximize the system coverage and ergodic
+rate. The numerical results demonstrate that: 1) STAR-RISs
+are able to meet different demands of UEs located on different
+sides; 2) STAR-RISs with appropriate energy splitting coefﬁcients
+outperform conventional RISs in the coverage and the rate
+performance.
+Index Terms — Multi-cell networks, non-orthogonal multiple
+access, reconﬁgurable intelligent surface, simultaneous transmis-
+sion and reﬂection, stochastic geometry.
+I. I NTRODUCTION
+R
+EQUIREMENTS for high data rates and heterogeneous
+services in future sixth-generation (6G) wireless net-
+works bring challenges to system designs [1]–[3]. The smart
+Manuscript received 10 August 2021; revised 21 January 2022 and
+26 May 2022; accepted 16 June 2022. Date of publication 27 June 2022;
+date of current version 16 August 2022. This work was supported in
+part by the Engineering and Physical Sciences Research Council (EPSRC),
+U.K., under Grant EP/R006466/1, in part by the National Natural Science
+Foundation of China under Grant 61971161, in part by Heilongjiang Touyan
+Team under Grant HITTY-20190009, and in part by the China Scholarship
+Council under Grant 202106120107. The associ ate editor coordinating the
+review of this article and approving it for publication was M. J. Hossain.
+(Corresponding author: Xuanli Wu.)
+Ziyi Xie and Xuanli Wu are with the School of Electronics and Information
+Engineering, Harbin Institute of Technology, Harbin 150001, China (e-mail:
+ziyi.xie@hit.edu.cn; xlwu2002@hit.edu.cn).
+Wenqiang Yi, Yuanwei Liu, and Arumugam Nallanathan are with the
+School of Electronic Engineering a nd Computer Science, Queen Mary
+University of London, London E1 4NS, U.K. (e-mail: w.yi@qmul.ac.uk;
+yuanwei.liu@qmul.ac.uk; a.nallanathan@qmul.ac.uk).
+Color versions of one or more ﬁgures in this article are available at
+https://doi.org/10.1109/TCOMM.2022.3186409.
+Digital Object Identiﬁer 10.1109/TCOMM.2022.3186409
+radio environment (SRE) is envisioned to be a promising solu-
+tion [3], [4]. Equipped with several low-cost reconﬁgurable
+elements and a smart controller, a reconﬁgurable intelligent
+surface (RIS) is capable of intelligently altering the phase of
+signals [3], [5], hence the propagation of which is controllable
+and the SRE can be realized. However, the main issue of
+conventional reﬂecting-only RISs in existing works is that
+user equipment (UE) can only receive reﬂected signals from
+base stations (BSs) located on the same side of the assisted
+RIS, which degrades the coverage performance, especially
+for those blocked UEs. Thanks to the recent development
+of metasurfaces, the concept of simultaneous transmitting
+and reﬂecting RISs (STAR-RISs) has been proposed, where
+incident signals can not only be reﬂected within the same
+half-space in front of the RIS but can be refracted to the
+other half-space [6]–[8]. Thus, STAR-RISs are able to provide
+full-space coverage of SRE.
+As stated in [6], there are three practical operating protocols
+for STAR-RISs, namely energy splitting, mode switching,
+and time switching. In energy splitting and mode switching
+protocols, since the incident signal is split into two portions
+by the STAR-RIS, a multiple access scheme is required to
+distinguish these two parts for successful demodulation at UEs
+located on different sides of the STAR-RIS. Compared with
+orthogonal multiple access (OMA), non-orthogonal multiple
+access (NOMA) has been considered to be a competent
+technique due to its ability for spectral efﬁciency enhance-
+ment and UE fairness guarantee [9], [10]. The key idea of
+the NOMA scheme is to serve multiple UEs in the same
+resource block (RB) by employing superposition coding and
+successive interference cancellation (SIC) at transmitters and
+receivers, respectively. On th e other hand, the deployment of
+STAR-RISs is beneﬁcial to NOMA systems. For NOMA UEs
+with weak channel conditions, STAR-RISs are able to create
+stronger transmission links. Moreover, since STAR-RISs have
+the capability of adjusting channel gains of different NOMA
+UEs, they can offer ﬂexible decoding orders according to the
+priority of UEs.
+A. Related W orks
+For RIS aided networks, initial research contributions have
+paid attention to the performan ce analysis in single-cell sys-
+tems. In these works, the channel modeling for RIS assisted
+This work is licensed under a Creative Commons Attribution 4.0 License. For more information, see https://creativecommons.org/licenses/by/4.0/
+===PAGE 2===
+5630 IEEE TRANSACTIONS ON COMMUNICATIONS, VOL. 70, NO. 8, AUGUST 2022
+communications is ﬁrstly investigated as it plays an impor-
+tant role when theoretically evaluating the enhancements and
+limitations of RISs. The authors in [11] derived the far-ﬁeld
+path loss expression based on physical optics techniques and
+pointed out that the path loss value is correlated to the product
+of two distances of the cascaded link. In [12], the authors
+obtained free-space path loss in both near-ﬁeld and far-ﬁeld
+cases. Experimental measurements were also carried out to
+validate the accuracy of the analy sis results. Considering the
+small-scale fading, most existing works utilized approxima-
+tions to characterize the composite channel gain, where RISs
+are regarded as integrated antennas [13]–[16]. The authors
+in [13] and [14] assumed that the number of RIS elements is
+sufﬁciently large, and hence th e central limit theorem (CLT)
+was applied to approximate the distribution of the channel
+gain. After that, the system capacity and the spatial throughput
+were derived in [13] and [14], respectively. For an arbitrary
+number of elements, the authors in [15] and [16] employed the
+convolution theorem to evaluate the asymptotic outage prob-
+ability in STAR-RIS aided networks. A curve ﬁtting method
+was also proposed in [16]. Different from the above works, the
+authors in [17] derived the exact coverage probability using
+Gil-Pelaez inversion, where Nakagami-m fading was assumed.
+Recently, the system performance of RIS aided multi-cell
+networks has been evaluated. In [18], the authors simultane-
+ously optimized the coverage and capacity in a two-cell sys-
+tem. The authors in [19] considered a multi-cell multiple-input
+single-output network, where transmit and reﬂective beam-
+forming vectors were jointly optimized to maximize the min-
+imum weighted signal-to-interference-plus-noise ratio (SINR)
+at UEs. For large-scale deplo yment scenarios, system opti-
+mizations were investigated in [20] and [21]. In [20], the
+optimal association solution among BSs, RISs, and UEs was
+obtained for maximizing the utility of the considered system.
+In [21], the authors focused on the capacity improvement
+in a cell-free structure. These works optimized the system
+parameters in particular setups with ﬁxed BSs and RISs.
+To characterize the randomness property of large-scale net-
+works, stochastic geometry is an efﬁcient tool [22], which
+has been widely utilized to evaluate the average performance
+of multi-cell networks with largely deployed RISs [23]–[25].
+However, in this scenario, channel models proposed in a
+single-cell setup have to be furt her simpliﬁed to tractable for-
+mats. A recent work [23] consid ered double-Rayleigh fading
+and approximated the composite channel gain as the Gamma
+distribution. Besides, based on a tractable linear RIS model
+proposed in [26], the authors in [24] and [25] analyzed the
+coverage probability and rate performance.
+Motivated by the beneﬁts including high spectral efﬁ-
+ciency and the ﬂexible SIC order from the integration of
+RISs and NOMA, recent research efforts have been devoted
+to RIS-enabled NOMA systems. System optimizations were
+considered in [27]–[30]. The authors in [27] maximized the
+area of the cell coverage by optimizing RIS placement.
+In [28], the authors proposed a joint design to maximize the
+achievable system sum rate. Multiple parameters including
+beamforming vectors and powe r allocation coefﬁcients were
+jointly optimized for the total transmit power minimization
+in [29] and [30]. By leveraging stochastic geometry, the spatial
+effects of large-scale RIS deployment were evaluated in both
+single-cell networks [31] and multi-cell networks [24], [25].
+Additionally, the authors in [32] investigated the performance
+enhancement of coordinated multipoint transmissions in a two-
+cell setup. However, all these works adopted conventional
+reﬂecting-only RISs, and the research on STAR-RIS aided
+NOMA networks is scarce. In STAR-RIS enhanced NOMA
+transmissions, optimization problems focused on sum rate
+maximization [33] and optimality gap minimization [34] were
+considered. For theoretical an alysis, a recent work [16] ﬁrst
+evaluated three STAR-RIS operating protocols in a NOMA
+single-cell network.
+B. Motivations and Contributions
+As we have discussed previously, NOMA schemes are
+able to enhance the spectral efﬁciency for STAR-RISs aided
+networks, and STAR-RISs have the potential to offer full-space
+coverage as well as decoding ﬂexibility for NOMA systems.
+Although some initial works have validated the enhancement
+of STAR-RISs, most of them focused on speciﬁc small-scale
+fading environments, and the theoretical performance in
+large-scale deployment scenarios has not been investigated yet.
+One of the main difﬁculties is to characterize the composite
+RIS aided channel as a tractable expression. In the prior
+work [16], the authors utilized the curve ﬁtting tool in Matlab
+to ﬁt the STAR-RIS aided Rician fading channel under a
+single-cell setup. In this work, we ﬁrst theoretically provide a
+tractable and accurate expression to characterize the composite
+channel model with general small-scale fading. To shed light
+on the performance improvement brought by STAR-RISs in
+multi-cell networks, a stochastic geometry-based analytical
+framework for a general case is then developed. The main
+contributions are summarized as follows :
+• We derive a general expression to characterize the distri-
+bution of the small-scale fading power of the composite
+channel including multiple independent RIS-based chan-
+nels. By exploiting the CLT and the method of moment,
+the channel power gain (CPG) of the RIS aided link
+can be approximated by the Gamma distribution, whose
+parameters are only related to the mean value and the
+variance of the considered small-scale fading model. Due
+to the channel hardening effect, the asymptotic value of
+CPG for the desired signal is a constant when N →∞ .
+• Considering downlink transmissions, we develop an ana-
+lytical framework for the STAR-RIS aided NOMA multi-
+cell networks based on stochastic geometry, where the
+distributions of BSs, STAR-RISs, and UEs are inde-
+pendent homogeneous Poisson point processes (PPPs).
+In this framework, STAR-RISs are employed to assist
+the blocked typical UE and connected UE in the NOMA
+UE pair to communicate with their BS. By limiting
+the locations of BSs within the same half-space of the
+typical UE, this framework can be applied to conventional
+RIS aided networks.
+• Focusing on the energy splitting protocol, we eval-
+uate the coverage performance and ergodic rate for
+===PAGE 3===
+XIE et al. : STAR-RIS AIDED NOMA IN MULTICELL NETWORKS: A GENERAL ANALYTICAL FRAMEWORK 5631
+this STAR-RIS aided network. Using a novel analytical
+method, we derive the theoretical expressions of these two
+metrics for both the typical UE and the connected UE.
+In particular, the interference-limited case is consid-
+ered as a special case, where we obtain closed-form
+expressions for the coverage probability. We also pro-
+vide expressions in conventional RIS aided networks for
+comparison. Besides, the impact of the energy splitting
+coefﬁcients is investigated. The analytical results demon-
+strate that the system performance can be improved by
+adjusting the energy splitting coefﬁcients.
+• The numerical results validat e our theoretical analysis
+and illustrate that: 1) the NOMA scheme signiﬁcantly
+enhances the ergodic sum rate as well as the coverage
+performance for the connected UE in NOMA systems;
+2) STAR-RISs with appropriate energy splitting coefﬁ-
+cients outperform conventional RISs in both coverage
+and rate performance; 3) STAR-RISs bring ﬂexibility
+to NOMA systems by reconﬁgurable energy splitting
+coefﬁcients.
+C. Organizations
+The rest of this paper is organized as follows. In Section II,
+we introduce the system model of the STAR-RIS aided NOMA
+multi-cell networks that we consider. In Section III, we pro-
+vide a ﬁtting method to characterize the small-scale fading for
+general cases. In section IV , we derive the analytical expres-
+sions of the coverage probability. In Section V, we derive
+the analytical expressions of the ergodic rate. Section VI
+presents numerical results. Finally, we draw the conclusions
+in Section VII.
+II. S
+YSTEM MODEL
+A. Network Model
+In this paper, STAR-RIS aided downlink NOMA multi-cell
+networks are considered. The locations of BSs, STAR-RISs,
+and UEs obey three independent homogeneous PPPs ΦB, ΦR,
+and ΦU in R2 with density λB, λR,a n d λU .B o t hB S sa n d
+UEs are equipped with a single antenna. The transmit power of
+BSs is PB . The STAR-RIS consists of N reﬂecting elements,
+all of which are able to simultaneously transmit and reﬂect
+signals. The energy splitting protocol is considered in this
+work.
+To improve the spectral efﬁciency, two NOMA UEs are
+grouped in each orthogonal RB. We deﬁne a UE randomly
+selected from Φ
+U as the typical UE ut and set the location
+of the typical UE as the origin of the considered plane. The
+typical UE associates to its BS with the aid of a STAR-RIS.
+The other one of the paired UEs u
+c, called the connected UE,
+is located at the opposite side of the STAR-RIS to the
+typical UE, jointing the same RB of the typical UE to
+form the typical NOMA pair. Therefore, the desired signal
+is split by the STAR-RIS, being transmitted and reﬂected to
+the typical paired UEs, respectiv ely. For tractable analytical
+expressions, simple models are employed, which obey the
+following assumptions:
+Assumption 1: All direct links between BSs and the typical
+UE are blocked.
+1 Therefore, the comm unication between the
+serving BS and the typical UE is assisted by STAR-RISs.
+Assumption 2: The connected UE is the target UE and it has
+been associated with the BS through the assisted STAR-RIS in
+the previous UE association pro cess. Therefore, the distance
+between the connected UE and the STAR-RIS dc is known
+at the serving BS. The typical UE is an add-on UE, which is
+served by the same RB via NOMA.
+Assumption 3: The QoS-based SIC [36] is considered in the
+NOMA scheme. To guarantee the communication quality of
+the connected UE, more power is allocated to the connected
+UE, and the SIC is always processed at the typical UE.
+Assumption 4: Ideal STAR-RISs are considered, which
+are capable of independently controlling the transmitted and
+reﬂected signals.
+B. Channel Model
+Since all direct BS-UE links are blocked for the typical
+UE, the desired signal is transmitted/reﬂected by an assisted
+STAR-RIS. Detailed descriptions of the STAR-RIS aided link
+are provided in the following.
+We use u
+ to denote any UE in the typical NOMA pair,
+where the subscript  ∈{ t, c} presents the type of UEs. Since
+STAR-RISs are regarded as integrated antennas in this work,
+there are N communication channels between the BS i and
+the UE u. According to the mechanism of the energy splitting
+protocol, the incident signal at each STAR-RIS element is
+split into two parts for transmitting and reﬂecting, respectively.
+We denote Θχ =
+
+βχdiag
+
+ejθχ, 1 ,e jθχ, 2 ,...,e jθχ,N
+
+as
+the transmissive/reﬂective-coefﬁcient matrix of the STAR-RIS,
+where the subscript χ denote the transmission mode for the
+signal, i.e., χ =T and χ =R represent transmitting and
+reﬂecting signals, respectively. In particular, j = √
+−1, θχ,n ∈
+[0, 2π) with n ∈{ 1, 2,...,N },a n d βχ ∈ [0, 1] is the energy
+splitting coefﬁcient. As STAR-RISs are passive and other
+energy consumptions are assumed to be negligible, we have
+βT +βR =1 . In this work, βχ on all elements are assumed to
+be the same. This setting only needs low-complexity hardware
+and the DOCOMO’s smart glass model is such a STAR-RIS
+prototype. In practice, β
+χ of this prototype can be tuned by
+adjusting the distance between substrates [37]. We also denote
+the small-scale fading vectors of the BS-RIS link and the
+RIS-UE link as H
+BR =[ hBR,1,h BR,2,...,h BR,N ] ∈ CN ×1
+and HRU =[ hRU,1,h RU,2,...,h RU,N] ∈ CN ×1, respectively.
+The overall channel gain from the BS i to the UE u assisted
+by the STAR-RIS k ∈ ΦR can be expressed as
+H(k)
+,i =
+
+Cr
+
+r(k)
+i d(k)
+
+−αr
+(HRU )H ΘχHBR, (1)
+where L(k)
+,i = Cr
+
+r(k)
+i d(k)
+
+−αr
+is the path loss of the
+STAR-RIS aided link. The Cr is the intercept. The αr is
+the path loss exponent. r(k)
+i denotes the distance between the
+1This assumption is because the impact of the direct BS-UE link can be
+ignored when the number of STAR-RIS elements is large [35].
+===PAGE 4===
+5632 IEEE TRANSACTIONS ON COMMUNICATIONS, VOL. 70, NO. 8, AUGUST 2022
+Fig. 1. Illustration of the considered STAR-RIS aided networks: the left two subﬁgures show the assistant STAR-RIS transmitting and reﬂecting signa ls for
+the typical UE, respectively; the right subﬁgure depicts the network topology of the STAR-RIS aided networks.
+BS and the assisted STAR-RIS. d(k)
+ represents the distance
+between the STAR-RIS and the UE u.
+C. UE Association and Channel Power Gain
+Characterization
+For the typical UE ut, the closest association criterion [38]
+is employed. Speciﬁcally, the typical UE associates to its
+nearest STAR-RIS, and the STAR-RIS chooses the nearest BS
+as the serving BS. The probability density function (PDF) of
+the serving distance can be given by
+fRU (x)=2 πλRxexp(−πλRx2), (2)
+fBR(x)=2 πλBxexp(−πλBx2). (3)
+Let hr denote the equivalent overall small-scale fading for
+the STAR-RIS aided composite channel of the UE, whose
+power is given by
+|hr|2 
+(HRU )H ˜ΘχHBR
+
+2
+, (4)
+where ˜Θχ = Θχ/
+
+βχ =d i a g
+
+ejθχ, 1 ,e jθχ, 2 ,...,e jθχ,N
+
+is the normalized phase-shifting matrix of the STAR-RIS.
+According to [14], the channel phase ∠(hBR,nhRU,n) can
+be obtained from the channel estimation. To achieve the
+maximum received power at the receiver, the STAR-RIS
+reconﬁgures the phase shifts θχ,n = −∠(hBR,nhRU,n) so
+that signals from all channels are of the same phase at the
+UE. As a result, the power gain of the small-scale fading for
+the signal is
+|hr,S|2 =
+
+|(HRU )|H |HBR |
+2
+=
+	 N
+n=1
+|hBR,n |·| hRU,n|
+2
+.
+(5)
+We denote the equivalent overall small-scale fading of the
+scatter interference as hr,I, whose power is given by
+|hr,I |2 =
+	 N
+n=1
+|hBR,n |·| hRU,n| ejθI,n
+2
+, (6)
+where θI,n ∈ [0, 2π) is the phase at the UE. Then the overall
+CPG for the typical UE can be expressed as |H(k)
+t,i,κ|2 =
+βχL(k)
+t,i |hr,κ|2 for β ∈{ S, I}.
+The connected UE is served by the same STAR-RIS as the
+typical UE but located on the other side, and the distance
+between the assisted STAR-RIS and the connected UE is
+ﬁxed. Thus, d(k)
+c = dc is a constant. Similarly, the overall
+CPG for the connected UE is hence given by |H(k)
+c,i,κ|2 =
+(1 − βχ)L(k)
+c,i |hr,κ|2 for β ∈{ S, I}.
+D. SINR Analysis
+Considering power domain NOMA, let at and ac denote
+the power allocation coefﬁci ents for the typical UE and the
+connected UE, respectively. Thus, we have at <a c and
+at + ac =1 .
+The typical UE ﬁrst decodes the information of the con-
+nected UE in the typical NOMA group with the follow-
+ing SINR
+γt→ c =
+acPBβχL(k)
+t,i |hr,S|2
+atPBβχL(k)
+t,i |hr,S|2 + It + n02
+, (7)
+with
+It =
+
+m∈ΦT
+B \i
+PBβTL(k)
+t,m|hr,I |2 +
+
+m∈ΦR
+B \i
+PBβRL(k)
+t,m|hr,I |2,
+(8)
+where n02 is the additive white Gaussian noise (AWGN)
+power and It is the interference from the serving STAR-RIS k.
+The It consists of two portions: interference transmitted and
+reﬂected by the assisted STAR-RIS k.W eu s e ΦR
+B to denote
+BSs located on the same side of the STAR-RIS k as the
+typical UE, and hence the t ypical UE only receives reﬂected
+signals from these BSs. Similarly, we use ΦT
+B to represent
+the BS sets of transmitting. For tractability, we only consider
+the impact of STAR-RIS k and ignore the interference from
+===PAGE 5===
+XIE et al. : STAR-RIS AIDED NOMA IN MULTICELL NETWORKS: A GENERAL ANALYTICAL FRAMEWORK 5633
+the other STAR-RISs. Therefor e, the performance obtained in
+this work can be regarded as an upper bound.
+After the SIC process, the decoding SINR at the typical
+UE can be expressed as
+γt =
+atPBβχL(k)
+t,i |hr,S|2
+It + n02 . (9)
+For the connected UE, the signal can be decoded by treating
+the message transmitted to the typical UE as interference.
+Therefore, the decoding SI NR at the connected UE is as
+follows
+γc =
+acPB(1 − βχ)L(k)
+c,i |hr,S|2
+atPB(1 − βχ)L(k)
+c,i |hr,S|2 + Ic + n02
+, (10)
+with
+Ic =
+
+m∈ΦT
+B \i
+PBβRL(k)
+c,m|hr,I |2 +
+
+m∈ΦR
+B \i
+PBβTL(k)
+c,m|hr,I |2,
+(11)
+where Ic is the interference for the connected UE.
+III. F ITTING THE COMPOSITE SMALL -SCALE
+FADING POWER
+For the STAR-RIS aided link, multiple elements of the
+STAR-RIS introduce the composite channel, the accurate
+power of which is intractable for performance analysis in
+large-scale deployment multi-cell scenarios. In this section,
+we ﬁrst provide a tractable ﬁtting method to characterize the
+distribution of the composite CPG for a general fading case.
+Some typical cases are then investigated, and the ﬁtting results
+are validated at last.
+A. General Small-Scale Fading Model
+We begin by considering a general expression of h
+r,n =
+|hBR,n |·| hRU,n|.W eu s e μr and σr2 to denote the mean
+and variance of hr,n, respectively. Then we can provide the
+approximated distribution of the composite small-scale fading
+CPG for the desired signal as follows.
+Lemma 1: F or the desired signal, the distribution of the
+overall small-scale fading CPG of the STAR-RIS aided link
+can be approximated by a Gamma distribution
+|hr,S|2 ∼ Γ
+Mr
+2
+Vr
+, Vr
+Mr
+
+, (12)
+where Mr = μr2N2+σr2N and Vr =4 μr2σr2N3+2σr4N2.
+Proof: Noticed that the small-scale fading for N different
+channels is independently and identically distributed, the CLT
+can be employed. Since signal phases from N channels are
+aligned, the distribution of the composite channel gain obeys
+Gaussian distribution |hr,S|∼N
+
+Nμr,Nσ r2
+.
+For simplicity, we denote μN = Nμr and σN2 =
+Nσr2. Thus, the power of this equivalent small-scale fading
+|hr,S|2 obeys noncentral chi-square distribution with the mean
+E[|hr,S|2]= μN2+σN2. Considering the fourth order moment
+of hr,S is E[|hr,S |4]= μN4 +6μN2σN 2 +3σN4, the variance
+can be calculated by var[|hr,S|2]= E[|hr,S|4] − (E[|hr,S|2])2.
+Using the method of moments, the distribution of |hr,S|2 can
+be approximated by a Gamma distribution Γ(kr,θr) with the
+shape parameter and the scale parameter expressed as kr =
+(E[|hr,S|2])2/var[|hr,S|2] and θr =v a r [|hr,S|2]/E[|hr,S|2],
+respectively. After some algebraic manipulations, this lemma
+is proved.
+When the number of STAR-RIS elements is large, we can
+obtain the following corollary.
+Corollary 1: When N is sufﬁciently large, the Gamma
+distribution in Lemma 1 is rewritten as
+|hr,S|2 ∼ Γ
+ μr2
+4σr2 N, 4σr2N
+
+. (13)
+Proof: We can calculate that Mr 2
+Vr
+= μr 2
+4σr 2 N + o(1) and
+Vr
+Mr
+=4 σr2N + o(1). Then (13) is obtained.
+Remark 1: It can be found from Corollary 1 that both the
+shape and scale parameters are in proportion to the number
+of STAR-RIS elements. Furthermore, let us recall the property
+of the Gamma distribution, by which Γ
+
+μr 2
+4σr 2 N, 4σr2N
+
+=
+μr2N2Γ
+
+μr 2N
+4σr 2 , 4σr 2
+μr 2N
+
+.A s N →∞ , we have
+|hr,S|2
+E[|hr,S |2] ∼ Γ
+μr2N
+4σr2 , 4σr2
+μr2N
+
+→ 1, (14)
+which shows the channel hardening effect of the STAR-RIS
+aided link. Therefore, with the increase of N ,t h eC P G
+asymptotically approaches a deterministic value.
+Similary, the CPG for the interference is obtained as follows.
+Lemma 2: F or the interference signal, the distribution of
+the overall small-scale fading CPG of the STAR-RIS aided
+link is given by
+|hr,I |2 ∼ Γ
+
+1,N (μr2 + σr2)
+
+ Γ
+
+1,Nσ I2
+. (15)
+Proof: Note that the phases from different channels are
+uniformly random in [0, 2π), the distribution of the composite
+channel gain obeys the complex Gaussian distribution accord-
+ing to [23, Proposition 2], i.e., hr,I ∼C N
+
+0,Nσ I2
+=√
+NσI CN (0, 1).T h e nw eh a v e|hr,I |2 ∼ NσI2Γ(1, 1) and
+the proof is completed.
+Remark 2: According to Remark 1 and Lemma 2 ,w h e n
+N is large, the expectations of the |hr,S|2 and |hr,I |2 have
+a positive correlation with N2 and N , respectively, i.e.,
+E[|hr,S|2] ∼ o(N2) and E[|hr,I |2] ∼ o(N). In this case, the
+noise is ignorable and the received SINR at UEs has a linear
+correlation with the number of RIS elements, i.e., γ ∼ o(N)
+for  ∈{ t, c}.
+B. Case Studies
+In this subsection, we pay attention to some typical
+small-scale fading models. Since the approximated expression
+of the CPG for the interference signal is similar to that in [23],
+we mainly focus on the desired signal in the rest of this
+section. When the parameters of the particular distribution are
+predeﬁned, we can easily derive the ﬁtted Gamma distribution.
+For the cases N is large, simple asymptotic expressions are
+obtained based on Corollary 1 . The results are concluded in
+Table I. Detailed discussions between channel parameters and
+analytical ﬁtting results are as follows.
+===PAGE 6===
+5634 IEEE TRANSACTIONS ON COMMUNICATIONS, VOL. 70, NO. 8, AUGUST 2022
+TABLE I
+TYPICAL SMALL -SCALE FADING MODELS
+1) Rayleigh Channel: The channel gain of the Rayleigh
+channel obeys the Rayleigh distribution with the scale parame-
+ter δ1 > 0. We can ﬁnd that the shape parameterkr of the ﬁtted
+Gamma distribution is unrelated to the Rayleigh parameter δ1.
+2) Nakagami- m Channel: In this case, the channel gain
+obeys the Nakagami distribution with the shape parameter
+m2 ≥ 1
+2 and the scale parameter Ω2 > 0. The result shows
+that kr is related to m2 but not related to Ω2.
+3) Rician Channel: The deployment of RISs is expected
+to provide LoS transmission links, whose small-scale fading
+can be characterized by the Ric ian fading model. According
+to [7], the channel gain of the Rician channel shown as follows
+consists of two portions
+hr,n =
+
+K3
+K3 +1 hLoS
+r,n +
+
+1
+K3 +1 hNLoS
+r,n , (16)
+where K3 is the Rician fading factor. hLoS
+r,n = c3 is
+the deterministic LoS component. hNLoS
+r,n is the random
+NLoS component modeled as Rayleigh fading with the scale
+parameter δ3 > 0. Therefore, the Rician channel considers
+impacts of both LoS transmissions and NLoS transmissions.
+4) W eibull Channel: For the Weibull channel, the channel
+gain obeys the Weibull distribution with the shape parameter
+k4 > 0 and the scale parameter λ4 > 0. It can be found that
+kr is only related to the shape parameter k4.
+5) Double-Rayleigh Channel: In RIS-enabled communica-
+tions, the cascaded channel is introduced. The small-scale
+fading correlates to channel conditions of two parts of the
+cascaded RIS aided link. The double-Rayleigh channel is the
+product of two independent Rayleigh channels. Similar to
+the result of Rayleigh channel, k
+r is unrelated to any Rayleigh
+parameter δ5 or δ6.
+6) Double-Rician Channel: Similarly, the double-Rician
+channel is the product of two independent Rician channels,
+the channel gain of which is
+hr,n =
+	
+K7
+ˆK7
+c7 +
+
+1
+ˆK7
+h7
+	
+K8
+ˆK8
+c8 +
+
+1
+ˆK8
+h8
+
+, (17)
+where ˆK7 = K7 +1 , ˆK8 = K8 +1 , h7 and h8 are Rayleigh
+random variables with parameters δ7 and δ8, respectively.
+C. Fitting Accuracy
+To validate the accuracy of the proposed ﬁtting method,
+we plot the cumulative distribution function (CDF) of
+|h
+r,S|2 in Fig. 2. Six different small-scale fading models as
+we discussed in section III-B are considered. In Fig. 2, we use
+lines to present the Monte Carlo simulation results and marks
+to depict the analytical ﬁtting results. The simulation parame-
+ters are set as: {δ1,δ3,δ5,δ6,δ7,δ8} =
+
+1
+2 , {m2,k4} =4 ,
+{Ω2,K3,K7,K8,c3,c7,c8,λ4} =1 [7], [14], [17].
+We can observe that the ﬁtted Gamma distributions shown
+in Lemma 1 and Corollary 1 become more accurate with a
+larger number of STAR-RIS elements. This can be attributable
+to the application of CLT. For both cases N =4 and N =6 4,
+the analytical results provided in Lemma 1 ﬁt the numerical
+results well, while the results in Corollary 1 should be applied
+in large N cases.
+IV . COVERAGE PROBABILITY
+In this section, we derive the general expressions of the cov-
+erage probability for the typical UE and the connected UE. For
+comparison, the results in conventional RIS aided networks are
+also obtained.
+Based on the previous analysis in Section III, the composite
+small-scale fading power for the desired signal can be ﬁtted
+by Gamma distribution Γ(kr,θr) while for the interference
+the Gamma distribution is Γ(1,θI). Different from the power
+===PAGE 7===
+XIE et al. : STAR-RIS AIDED NOMA IN MULTICELL NETWORKS: A GENERAL ANALYTICAL FRAMEWORK 5635
+Fig. 2. CDF versus the value of |hr,S|2 with different small-scale fading models: (a) the number of STAR-RIS elements N =4 ; (b) the number of
+STAR-RIS elements N =6 4.
+distribution of the Nakagami- m fading channel in conven-
+tional networks, Γ(kr,θr) is a general Gamma distribution
+and the value of kr might be very large. Therefore, Alzer’s
+inequality [39] employed in most existing works is no longer
+efﬁcient in our scenarios. Although the Gil-Pelaez theorem
+is available for arbitrary distributions [40], an extra fold of
+integral is introduced, which brings challenges to obtaining
+insights from the complex analytical expressions. Sparked by
+the above reasons, we provide a novel analytical method in
+this work.
+Before deriving the performance expressions, let us intro-
+duce some preliminary deﬁnitions.
+Deﬁnition 1: F or a non-negative integer m,w eu s e
+ξ
+m(a, b, c; x) to describe the following expression related to
+the Gauss hypergeometric function
+ξm(a, b, c; x)
+ (a)m(−2/b)m(−c)m
+(1 − 2/b)m
+2F1
+
+a, − 2
+b;1 − 2
+b; −cx
+
+, (18)
+where (x)m is the Pochhammer’s symbol. If m =0 , (x)0 =1 ;
+otherwise, (x)m = x(x +1 )··· (x + m − 1).
+Deﬁnition 2: W e deﬁne ¯ks as the nearest positive integer
+of kr , which satisﬁes
+¯ks =a r gm i n
+x
+|x − kr |,x ∈ N+. (19)
+A. Laplace Transform of Interference
+Since the Laplace transform of the interference is the
+essential part of the coverage probability, we derive these
+expressions ﬁrst.
+The typical UE suffers the interference It that consists
+of two portions: 1) transmissive interference from the BSs
+located on the back of the serving STAR-RIS; and 2) reﬂective
+interference from the BSs which are in front of the serving
+STAR-RIS. This Laplace transform is presented in the follow-
+ing lemma.
+Lemma 3: In STAR-RIS aided networks, the Laplace trans-
+form of the interference for the typical UE can be derived
+as
+L
+It (s)=e x p
+
+− 1
+2πλBrt2 (ξ0 (1,αr,βTηt; s) − 1)
+
+× exp
+
+− 1
+2πλBrt2 (ξ0 (1,αr,βRηt; s) − 1)
+
+,
+(20)
+where ηt = θIPBL(k)
+t,i .
+Proof: See Appendix A.
+For the connected UE, the interference Ic is also from the
+STAR-RIS aided link. In the following proposition, we provide
+the Laplace transform of I
+c.
+Proposition 1: The Laplace transform of the interference
+for the connected UE can be given by
+LIc (s)=e x p
+
+− 1
+2πλBrt
+2 (ξ0 (1,αr,βTηc; s) − 1)
+
+× exp
+
+− 1
+2πλBrt2 (ξ0 (1,αr,βRηc; s) − 1)
+
+,
+(21)
+where ηc = θIPBL(k)
+c,i .
+For a fair comparison, we employ one reﬂecting-only RIS
+and one transmitting-only RIS at the same location as the
+assisted STAR-RIS. Both these two conventional RISs have
+N/2 elements. We denote the small-scale fading CPG for the
+signal and the interference of the conventional RIS aided link
+as Γ(kr,con,θr,con) and Γ( 1,θI,con), respectively.
+Lemma 4: In conventional RIS aided networks, the Laplace
+transform of the interference for the UE u ( ∈{ t, c}) can
+be derived as
+LIcon (s)=e x p
+
+−πλBrt2 (ξ0 (1,αr,η,con; s) − 1)
+
+, (22)
+where ηt,con = θI,conPBL(k)
+,i .
+Proof: The proof is similar to Lemma 3 and hence we
+skip it here.
+B. Coverage Performance for the Typical UE
+In this work, the coverage probability for the typical UE is
+deﬁned as the probability that the typical UE can successfully
+transmit signals with a targeted SINR τ
+t. The typical UE
+only decodes its message after a successful SIC process. The
+coverage probability is expressed as
+Pt = P(γt→ c >τc,γt >τt), (23)
+where τc is the target SINR for the connected UE.
+===PAGE 8===
+5636 IEEE TRANSACTIONS ON COMMUNICATIONS, VOL. 70, NO. 8, AUGUST 2022
+Considering the signal transmission mode at the serving
+STAR-RIS for the typical UE is χ ∈{ T, R}, the conditional
+coverage probability of the typical UE can be rewritten as
+Pt,STAR,χ |d(k)
+t,i
+= P
+
+|hr |2 >τ ∗
+t
+It+n0 2
+βχ PB L(k)
+t,i
+
+, (24)
+where τ∗
+t =m a x
+
+τc
+ac−τcat
+, τt
+at
+
+.
+Utilizing the scaling feature of the Gamma distribution,
+we have 1
+θr
+|hr |2 ∼ Γ(kr, 1).H o w e v e r ,kr is not an integer
+in most cases. For tractability, we introduce ¯kr deﬁned in
+Deﬁnition 2 to deduce the analytical coverage expressions.
+Theorem 1: In STAR-RIS aided networks, the coverage
+probability for the typical UE is derived as
+Pt,STAR =
+ ∞
+0
+ ∞
+0
+πλBr1fRU (r2)
+¯kr −1
+m=0
+(−1)meV (0)
+T (1,1)
+m!
+×Bm
+
+V (1)
+T (1, 1),...,V (m)
+T (1, 1)
+
+dr1dr2
++
+ ∞
+0
+ ∞
+0
+πλBr1fRU (r2)
+¯kr −1
+m=0
+(−1)meV (0)
+R (1,1)
+m!
+×Bm
+
+V (1)
+R (1, 1),...,V (m)
+R (1, 1)
+
+dr1dr2, (25)
+with
+V (m)
+χ (z,x )= −Δ(m)
+t,χ − 1
+2πr12λBξm (1,αr,zD Tχ; x)
+− 1
+2πr1
+2λBξm (1,αr,zD Rχ; x) , (26)
+where Bm (x1,...,x m) is the mth complete Bell polynomial.
+Δ(0)
+t,χ = st,χn02x, Δ(1)
+t,χ = st,χn02, and Δ(m)
+t,χ =0 when m ≥
+2. DTχ = θI τ∗
+t βT
+θrβχ
+, DRχ = θI τ∗
+t βR
+θrβχ
+, and st,χ = τ∗
+t (r1r2)α r
+θrβχ PBCr
+.
+Proof: See Appendix B.
+In STAR-RIS aided communications, the operating para-
+meters make difference to the system performance. Thus,
+the following corollary provides the optimal energy splitting
+coefﬁcient in terms of coverage performance.
+Corollary 2: When βT = βR = 1
+2 , the maximum coverage
+probability of the typical UE is
+Pmax
+t,STAR =
+ ∞
+0
+ ∞
+0
+2πλBr1fRU (r2)
+¯kr −1
+m=0
+(−1)me˜V (0)(1,1)
+m!
+×Bm
+
+˜V (1)(1, 1),..., ˜V (m)(1, 1)
+
+dr1dr2, (27)
+where ˜V (m)(z,x )= −Δ(m)
+t,max − πr12λBξm
+
+1,αr, zθI τ∗
+t
+θr
+; x
+
+,
+st,max = 2τ∗
+t (r1r2)α r
+θrPBCr
+, Δ(0)
+t,max = st,maxn02x, Δ(1)
+t,max =
+st,maxn02, and Δ(m)
+t,max =0 when m ≥ 2.
+Proof: See Appendix C.
+Remark 3: The results obtained in Corollary 2 can be
+explained that βT = βR = 1
+2 guarantees the typical UE to
+receive the strongest signal from its serving BS instead of other
+BSs under random scenarios. When the assisted mode for the
+typical UE is predeﬁned, ST AR-RISs have t he capab ility of
+controlling the received signal power by adjusting the energy
+splitting coefﬁcient and hence are able to meet various QoS
+requirements of UEs at different sides.
+Proposition 2: In conventional RIS aided networks, the
+coverage probability for the typical UE is derived as
+Pt,con =
+ ∞
+0
+ ∞
+0
+2πλBr1fRU (r2)
+¯kr,con−1
+m=0
+(−1)meV (0)
+con(1,1)
+m!
+×Bm
+
+V (1)
+con(1, 1),...,V (m)
+con (1, 1)
+
+dr1dr2, (28)
+with
+V (m)
+con (x)= −Δ(m)
+t,con − πr12λBξm
+
+1,αr, θIτ∗
+t
+θr
+; x
+
+, (29)
+where st,con = τ∗
+t (r1r2)α r
+θr,conPBCr
+, Δ(0)
+con = st,conn02x, Δ(1)
+t,con =
+st,conn02, and Δ(m)
+t,con =0 when m ≥ 2.
+Proof: Since it is of the same probability for the typical
+UE to associate with a reﬂecting-only RIS or a transmitting-
+only RIS, we only need to derive the coverage probability
+when the typical UE associates with the reﬂecting-only RIS
+and then double the result. In this case, the PDF of the serving
+distance between the BS and the assistant RIS is
+f
+ref
+BR (x)= πλbxexp
+
+− 1
+2λbx2
+
+. (30)
+Then, using the similar proof in Theorem 1 and (22), this
+theorem can be proved.
+Now let us consider the interference-limited case as a
+special case. In this case, the noise is negligible compared
+to the interference, i.e., It  n02, so we focus on the
+SIR coverage. We can obtain closed-form expressions for the
+coverage probability of the typical UE shown as the following
+corollaries.
+Corollary 3: When I
+t  n02, the coverage probability of
+the typical UE in STAR-RIS aided networks can be expressed
+in a closed form as follows
+P
+t,STAR =
+¯kr −1
+m=0
+(−1)m
+m!
+m
+l=1
+(−1)ll!
+
+V (0)
+SIR,T(1, 1)
+l+1
+×Bm,l
+
+V (1)
+SIR,T(1, 1),...,V (m−l+1)
+SIR,T (1, 1)
+
++
+¯kr −1
+m=0
+(−1)m
+m!
+m
+l=1
+(−1)ll!
+
+V (0)
+SIR,R(1, 1)
+l+1
+×Bm,l
+
+V (1)
+SIR,R(1, 1),...,V (m−l+1)
+SIR,R (1, 1)
+
+,
+(31)
+where V (m)
+SIR,χ (z,x )= ξm (1,αr,zD Tχ; x)+ ξm
+
+1,αr,
+zDRχ; x
+
+.
+Proof: Since the operators of integral and differentiation
+are interchangeable, we can calculate the second-order deriv-
+ative of the conditional coverage probability for χ ∈{ T, R}
+Pt,STAR,χ
+=
+¯kr −1
+m=0
+(−1)m
+m!
+×
+ ∂m
+∂xm
+2
+ξ0 (1,αr,DTχ; x)+ ξ0 (1,αr,DRχ; x)
+
+x=1
+.
+(32)
+===PAGE 9===
+XIE et al. : STAR-RIS AIDED NOMA IN MULTICELL NETWORKS: A GENERAL ANALYTICAL FRAMEWORK 5637
+Then we recall Faà di Bruno’s formula as we have stated
+in the proof of Theorem 1, this corollary is proved.
+Corollary 4: When It  n02, the coverage probability of
+the typical UE in conventional RIS aided networks can be
+expressed in a closed form as follows
+P
+t,con =
+¯kr,con−1
+m=0
+(−1)m
+m!
+m
+l=1
+(−1)ll!
+
+V (0)
+SIR,con (1, 1)
+l+1
+×Bm,l
+
+V (1)
+SIR,con (1, 1),...,V (m−l+1)
+SIR,con (1, 1)
+
+, (33)
+where V (m)
+SIR,con (z,x )= ξm
+
+1,αr, zθI τ∗
+t
+θr
+; x
+
+.
+Proof: The poof is similar to Corollary 3.
+C. Coverage Performance for the Connected UE
+The connected UE decodes its own message by treating the
+typical UE as noise, so the coverage probability is
+Pc = P(γc >τc). (34)
+Based on (10), the coverage probability of the connected
+UE can be rewritten as
+Pc|d(k)
+c,i
+= P
+	
+|hc|2 >τ ∗
+c
+Ic + n02
+PBL(k)
+c,i
+
+, (35)
+where τ∗
+c = τc
+ac −atτc
+.
+Similar to the typical UE, the connected UE associates to
+the BS assisted by the STAR-RIS. We can easily obtain the
+exact analytical expression shown in the following theorem.
+Theorem 2: In STAR-RIS aided networks, the coverage
+probability for the connected UE can be given by
+Pc,STAR =
+ ∞
+0
+πλBr1
+¯kr −1
+m=0
+(−1)meΛ(0)
+T (1,1)
+m!
+×Bm
+
+Λ(1)
+T (1, 1),..., Λ(m)
+T (1, 1)
+
+dr1
++
+ ∞
+0
+πλBr1
+¯kr −1
+m=0
+(−1)meΛ(0)
+R (1,1)
+m!
+×Bm
+
+Λ(1)
+R (1, 1),..., Λ(m)
+R (1, 1)
+
+dr1, (36)
+with
+Λ(m)
+χ (z,x )= −Δ(m)
+c,χ − 1
+2πr12λBξm (1,αr,zD Tχ; x)
+− 1
+2πr12λBξm (1,αr,zD Rχ; x) , (37)
+where sc,χ = τ∗
+c (r1dc)α r
+θrβχ PBCr
+. Δ(0)
+c,χ = sc,χn02x, Δ(1)
+c,χ =
+sc,χn02 and Δ(m)
+c,χ =0 when m ≥ 2.
+Proof: Utilizing the fact that d(k)
+c = dc is a constant and
+the proof in Theorem 1, this theorem can be proved.
+Corollary 5: When βT = βR = 1
+2 , the maximum coverage
+probability of the connected UE is
+Pmax
+c,STAR =
+ ∞
+0
+2πλBr1
+¯kr −1
+m=0
+(−1)me˜Λ(0)(1,1)
+m!
+×Bm
+
+˜Λ(1)(1, 1),..., ˜Λ(m)(1, 1)
+
+dr1, (38)
+where ˜Λ(m)(z,x )= −Δ(m)
+c,max − πr12λBξm
+
+1,αr, zθI τ∗
+c
+θr
+; x
+
+,
+sc,max = 2τ∗
+c (r1dc)α r
+θrPB Cr
+, Δ(0)
+c,max = sc,maxn02x, Δ(1)
+c,max =
+sc,maxn02, and Δ(m)
+c,max =0 when m ≥ 2.
+Proof: The proof is as same as Corollary 2.
+Remark 4: When βT = βR = 1
+2 both the typical UE and
+the connected UE achieve the maximum coverage probability.
+This illustrates that considering randomly deployed networks,
+the average system coverage can be optimized by adjusting
+the energy splitting coefﬁcient of STAR-RISs.
+We also obtain the coverage probability in conventional RIS
+aided networks showing as follows.
+Proposition 3: In conventional RIS aided networks, the
+coverage probability for the connected UE is derived
+as
+Pc,con =
+ ∞
+0
+2πλBr1
+¯kr,con−1
+m=0
+(−1)meΛ(0)
+con(1,1)
+m!
+×Bm
+
+Λ(1)
+con(1, 1),..., Λ(m)
+con (1, 1)
+
+dr1, (39)
+with
+Λ(m)
+con (z,x )= −Δ(m)
+c,con − πr12λBξm
+
+1,αr, zθIτ∗
+c
+θr
+; x
+
+,
+(40)
+where sc,con = τ∗
+c (r1dc)α r
+θr,conPBCr
+, Δ(0)
+c,con = sc,conn02x, Δ(1)
+c,con =
+sc,conn02, and Δ(m)
+c,con =0 when m ≥ 2.
+V. E RGODIC RATE
+Rather than calculating the coverage probability with a
+predeﬁned threshold, the ergodic rate of the STAR-RIS aided
+NOMA networks is determined by random channel conditions
+of UEs. Hence the ergodic rate can be an important metric to
+characterize the system performance. In this section, we evalu-
+ate the ergodic rates for both the typical UE and the connected
+UE. Besides, the results in conventional RIS aided networks
+are also obtained.
+A. Ergodic Rate for the Typical UE
+According to our assumption, the SIC procedure always
+occurs at the typical UE. If the typical UE fails to process
+the SIC, it can never decode its message, and hence its ergodic
+rate is zero. Therefore, the ergodic rate of the typical UE can
+be expressed as
+R
+t = E[log2 (1 +γt),γt→ c >τc] . (41)
+Based on the expressions of the coverage probability, we can
+obtain the exact ergodic rate in two kinds of RIS aided
+networks in Theorem 3 and Proposition 4.
+Theorem 3: In STAR-RIS aided networks, the ergodic rate
+for the typical UE is derived as
+Rt,STAR = 1
+ln 2
+ ∞
+atτ∗c
+¯Ft,STAR (z)
+1+ z dz
++l o g2(1 +atτ∗
+c ) ¯Ft,STAR (atτ∗
+c ), (42)
+===PAGE 10===
+5638 IEEE TRANSACTIONS ON COMMUNICATIONS, VOL. 70, NO. 8, AUGUST 2022
+where ¯Ft,STAR (z) is given by
+¯Ft,STAR (z)
+=
+ ∞
+0
+ ∞
+0
+πλBr1fRU (r2)
+¯kr −1
+m=0
+(−1)m
+m!
+×eV (0)
+T (z,1)Bm
+
+V (1)
+T (z, 1),...,V (m)
+T (z, 1)
+
+dr1dr2
++
+ ∞
+0
+ ∞
+0
+πλBr1fRU (r2)
+¯kr −1
+m=0
+(−1)m
+m!
+×eV (0)
+R (z,1)Bm
+
+V (1)
+R (z, 1),...,V (m)
+R (z, 1)
+
+dr1dr2.
+(43)
+Proof: See Appendix D.
+We also investigate the impact of the energy splitting
+coefﬁcient on the ergodic rate in the following corollary.
+Corollary 6: When βT = βR = 1
+2 , the maximum ergodic
+rate of the typical UE is
+Rmax
+t,STAR = 1
+ln 2
+ ∞
+atτ∗c
+¯Fmax
+t,STAR (z)
+1+ z dz
++l o g2(1 +atτ∗
+c ) ¯Fmax
+t,STAR (atτ∗
+c ), (44)
+where ¯Fmax
+t,STAR (z) is expressed as
+¯Fmax
+t,STAR (z)
+=
+ ∞
+0
+ ∞
+0
+2πλBr1fRU (r2)
+¯kr −1
+m=0
+(−1)m
+m!
+×e
+˜V (0)(z,1)Bm
+
+˜V (1)(z, 1),..., ˜V (m)(z, 1)
+
+dr1dr2.
+(45)
+Proof: We denote β = βT =1 − βR. Following the
+similar procedure of the proof in Corollary 2, we can calculate
+∂
+∂β Rmax
+t,STAR and ﬁnd that ∂
+∂β Rmax
+t,STAR =0 when β = 1
+2 .T h e n
+the maximum ergodic rate is obtained.
+Proposition 4: In conventional RIS aided networks, the
+ergodic rate for the typical UE is
+Rt,con = 1
+ln 2
+ ∞
+atτ∗c
+¯Ft,con(z)
+1+ z dz
++l o g2(1 +atτ∗
+c ) ¯Ft,con(atτ∗
+c ), (46)
+where ¯Ft,con(z) is expressed as
+¯Ft,con(z)
+=
+ ∞
+0
+ ∞
+0
+2πλBr1fRU (r2)
+¯kt,con−1
+m=0
+(−1)m
+m!
+×eV (0)
+con(z,1)Bm
+
+V (1)
+con(z, 1),...,V (m)
+con (z, 1)
+
+dr1dr2.
+(47)
+B. Ergodic Rate for the Connected UE
+For the connected UE, the ergodic rate can be expressed as
+Rc = E[log2 (1 +γc)]. (48)
+We ﬁrst provide the exact expression of the ergodic rate in
+STAR-RIS aided networks.
+Theorem 4: In STAR-RIS aided networks, the ergodic rate
+for the connected UE is derived as
+Rc,STAR = 1
+ln 2
+ ac
+at
+0
+¯Fc,STAR (z)
+1+ z dz, (49)
+where ¯Fc,STAR (z) is given by
+¯Fc,STAR (z)=
+ ∞
+0
+πλBr1
+¯kr −1
+m=0
+(−1)meΛ(0)
+T (z,1)
+m!
+×Bm
+
+Λ(1)
+T (z, 1),..., Λ(m)
+T (z, 1)
+
+dr1
++
+ ∞
+0
+πλBr1
+¯kr −1
+m=0
+(−1)meΛ(0)
+R (z,1)
+m!
+×Bm
+
+Λ(1)
+R (z, 1),..., Λ(m)
+R (z, 1)
+
+dr1,
+(50)
+Proof: The complementary cumulative distribution func-
+tion (CCDF) of the decoding SINR for the connected UE is
+denoted as ¯Fc,STAR (z), which can be expressed as
+¯F(z)= P
+	
+(ac − atz)|hc|2 >
+
+Ic + n02
+z
+PBCrL(k)
+c,i
+
+. (51)
+Note that for the case z ≥ ac
+at
+, ¯Fc(z)=0 always holds. For
+the case z< ac
+at
+, we can obtain (49) by using the similar proof
+in Theorem 3.
+Similarly, we obtain the optimal ergodic rate for the con-
+nected UE as in prior analysis.
+Corollary 7: When βT = βR = 1
+2 , the maximum ergodic
+rate of the connected UE is
+Rmax
+c,STAR = 1
+ln 2
+ ∞
+atτ∗c
+¯Fmax
+c,STAR (z)
+1+ z dz, (52)
+where ¯Fmax
+c,STAR (z) is
+¯Fmax
+c,STAR (z)=
+ ∞
+0
+2πλBr1
+¯kr −1
+m=0
+(−1)me˜Λ(0)(z,1)
+m!
+×Bm
+
+˜Λ(1)(z, 1),..., ˜Λ(m)(z, 1)
+
+dr1. (53)
+Remark 5: Similar to the results in coverage probability,
+when βT = βR = 1
+2 , the ergodic rate of both the typical UE
+and the connected UE is maximized. Thus, the appropriate
+energy splitting coefﬁcient of STAR-RISs also helps to improve
+the achievable ergodic rate in randomly deployed networks.
+Proposition 5: In conventional RIS aided networks, the
+ergodic rate for the connected UE is
+R
+c,con = 1
+ln 2
+ ac
+at
+0
+¯Fc,con(z)
+1+ z dz, (54)
+with
+¯Fc,con(z)=
+ ∞
+0
+2πλBr1
+¯kt,con−1
+m=0
+(−1)meΛ(0)
+con(z,1)
+m!
+×Bm
+
+Λ(1)
+con(z, 1),..., Λ(m)
+con (z, 1)
+
+dr1. (55)
+===PAGE 11===
+XIE et al. : STAR-RIS AIDED NOMA IN MULTICELL NETWORKS: A GENERAL ANALYTICAL FRAMEWORK 5639
+Fig. 3. Coverage probability versus SINR threshold with at ∈{ 0.2, 0.3, 0.4}, N =4 , λB =4 λb,a n d λR =2 0λr : (a) the target SINR for the typical
+UE τt; (b) the target SINR for the connected UE τc.
+Fig. 4. System performance versus the number of STAR- RIS elements: (a) coverage probability; (b) ergodic rate.
+VI. N UMERICAL RESULTS
+In this section, we ﬁrst present the numerical results to
+verify our analytical expressions derived in previous sections
+and then provide some interesting insights. For the small-scale
+fading model, we mainly focus on the double-Rician fading
+channel as we discussed in Section III. The noise power is
+n
+02 = −174 + 10 log10 W ,w h e r e W is the bandwidth.
+We denote λb =2 km−2 and λr =1 0 km−2 as the BS
+and RIS reference densities, re spectively. Without otherwise
+stated, the simulation paramet ers are deﬁned as follows. The
+transmit power PB is 30 dBm. The path loss exponent is
+αr =2 .8. The intercept is Cr = −30 dB. The energy splitting
+coefﬁcients are βT = βR =0 .5. The target rate is set to
+be equal as ρt = ρc =0 .1 bit per channel use (BPCU) for
+the typical UE and the connected UE. Thus, the target SINR
+are τt =2 ρt − 1 and τc =2 ρc − 1. The power allocation
+coefﬁcients are at =0 .4 and ac =0 .6. The bandwidth is
+W = 100 MHz. The distance between the connected UE and
+its serving STAR-RIS is ﬁxed at dc =7 5 m.
+A. V alidation and Simulations
+Validation of analytical expressions of the coverage proba-
+bility for the typical UE and the connected UE are illustrated
+in Fig. 3 with different power a llocation coefﬁcients. We use
+lines to present the analytical results and marks to depict the
+Monte Carlo simulations. We set the bandwidth W =5 MHz
+Fig. 5. System performance versus energy splitting coefﬁcient βT with
+N =1 6 , λB = λb,a n d λR =1 0λr. “CP” represents coverage probability
+and “ER” represents ergodic rate.
+and hence n02 = −107 dBm. In Fig. 3(a) we vary the SINR
+threshold for the typical UE while in Fig. 3(b) we vary the
+counterpart for the connected UE. Although the number of
+the STAR-RIS elements is not large, analytical results ﬁt
+simulation curves well.
+Due to the limited computing precision of Matlab, it is
+difﬁcult to calculate the analytical results of the ergodic rate
+under the predeﬁned parameter setup. However, according
+to the proof of Theorem 3 and Theorem 4 we can ﬁnd
+that the expressions of R
+t,STAR and Rc,STAR are from the
+coverage probabilities of the typical UE and the connected UE,
+===PAGE 12===
+5640 IEEE TRANSACTIONS ON COMMUNICATIONS, VOL. 70, NO. 8, AUGUST 2022
+Fig. 6. System performance versus energy splitting coefﬁcient βχ for the typical UE with N =1 6, λB = λb,a n d λR =1 0λr: (a) coverage probability;
+(b) ergodic rate.
+Fig. 7. System performance versus normalized RIS density λR/λr with N =1 6, λB = λb: (a) coverage probability; (b) ergodic sum rate.
+respectively. Therefore, the validation of analytical expressions
+for the coverage probability guarantees the accuracy of results
+for the ergodic rate.
+B. Impact of Number of Elements
+In this subsection, we investigate the impact of the increase
+in STAR-RIS elements on both the coverage probability and
+the ergodic rate. Fig. 4 plots the performance of both the
+typical UE and the connected UE versus the number of RIS
+elements N. In Fig. 4(a) we focus on the coverage probability
+while ergodic rate in Fig. 4(b). We also plot curves when direct
+BS-UE links are considered in Fig. 4(a) for comparison, where
+λ
+B = λb. Fig. 4(a) validates that the impact of the direct links
+is negligible when the number of elements is large. As we
+have discussed in Remark 2 , the received SINR at NOMA
+UEs increases with N, and hence both the coverage and rate
+keep growing with the increase of N. A design guideline is
+provided that deploying STAR-RISs with more elements helps
+to improve the system performance.
+C. Impact of Energy Splitting Coefﬁcients
+Here, we focus on the impact of energy splitting coefﬁcients
+of STAR-RISs. Fig. 5 plots the coverage probability and the
+ergodic rate for the paired NOMA UE versus the energy
+splitting coefﬁcient for transmitting β
+T. One can observe that
+for the STAR-RIS aided scenarios, two kinds of performance
+are simultaneously maximized when βT = 1
+2 , which has been
+discussed in Corollary 2, 5, 6 and 7. Besides, the curves are
+symmetric about βT = 1
+2 .
+We denote the energy splitting coefﬁcient of the desired
+signal for the typical UE as βχ.I nF i g .6 ,w ep l o tt h ec o v e r a g e
+probability and the ergodic rate versus βχ. The performance of
+conventional RIS aided networks is also shown in this ﬁgure
+for comparison. As shown in Fig. 6, two categories of perfor-
+mance of the paired UEs vary by adjusting the energy splitting
+coefﬁcient β
+χ , which means different performance demands
+can be satisﬁed. Besides, STAR-RISs with appropriate βχ help
+the paired NOMA UEs to achie ve better performance than
+conventional RISs.
+D. Comparison Among Different Scenarios
+In Fig. 7(a), we plot coverage probabilities versus nor-
+malized RIS density λR/λr in multiple scenarios, where
+different kinds of RISs and multiple access techniques are
+considered. We observe that the STAR-RIS outperforms the
+conventional RIS with the increase of λ
+R/λr because the
+stronger desired signal can be transmitted or reﬂected by
+the STAR-RIS. Compared with OMA, NOMA enhances the
+coverage probability of the connected UE. This enhancement
+comes from the higher power allocated to the connected UE
+which has a high probability to be in a worse channel condition
+than the typical UE in NOMA systems.
+In Fig. 7(b), we compare ergodic sum rates of the paired
+UEs versus normalized RIS density λ
+R/λr for STAR-RIS
+aided NOMA networks, conventional RIS aided NOMA
+===PAGE 13===
+XIE et al. : STAR-RIS AIDED NOMA IN MULTICELL NETWORKS: A GENERAL ANALYTICAL FRAMEWORK 5641
+networks, and STAR-RIS aided OMA networks. We can
+observe that the NOMA system always outperforms the OMA
+system because of its high bandwidth efﬁciency. Similar to
+the observation in coverage probability, STAR-RISs with the
+optimal energy splitting coefﬁci ents achieve a higher ergodic
+sum rate than conventional RISs. Therefore, with appropriate
+energy splitting coefﬁcients, STAR-RISs have the best perfor-
+mance among all scenarios we considered in this subsection.
+VII. C
+ONCLUSION
+In this paper, a ﬁtting method has been proposed to approx-
+imate the distribution of the RIS aided composite CPG. Then,
+a general analytical framework has been provided to evaluate
+the coverage probability and the ergodic rate of STAR-RIS
+aided NOMA multi-cell networks. Theoretical expressions
+in conventional RIS-aided networks have been obtained for
+comparison. For more insights, we have investigated the
+impact of energy splitting coefﬁcients and considered the
+interference-limited scenario as a special case. The analytical
+results have revealed that appropriate energy splitting coefﬁ-
+cients can simultaneously improve the system coverage and
+the ergodic performance. The numerical results have shown
+that: 1) the increase of RIS el ements helps to improve the
+system coverage and the rate performance; 2) a speciﬁc range
+of energy splitting coefﬁcients guarantees STAR-RISs outper-
+form conventional RISs; 3) STAR-RISs provide ﬂexibility for
+satisfying different UE demands by altering energy splitting
+coefﬁcients.
+A
+PPENDIX A
+PROOF OF LEMMA 3
+Based on Campbell’s theorem, the Laplace transform of the
+interference for the typical UE can be expressed as (A.1),
+shown at the bottom of the page, where |˜ht|2 ∼ Γ(1, 1).
+(a) is obtained by using the probability generating func-
+tional (PGFL) and the fact that Γ(k,θ)= kθΓ(k, 1
+k ).
+(b) follows from the moment generation function of the
+Gamma distribution. By applying [25, eq. C.2] in our previous
+work [25], we can obtain a more elegant form as shown
+in (20).
+APPENDIX B
+PROOF OF THEOREM 1
+We denote Z = τ∗
+t
+It+n0 2
+θrβχ PBL(k)
+t,i
+. Based on the fact that
+1
+θr
+|hr |2 appr.
+∼ Γ(¯kr, 1) as well as the CDF of the Gamma
+random variable, we have
+Pt,STAR,χ |d(k)
+t,i
+= EIt
+⎡
+⎣e−Z
+¯kr −1
+m=0
+Zm
+m!
+⎤
+⎦
+=
+¯kr −1
+m=0
+(−1)m
+m!
+ ∂m
+∂xm EIt
+
+e−Zx
+x=1
+.
+(B.1)
+When the signal transmission mode of assisted STAR-RIS
+for the typical UE is χ, the coverage probability is expressed
+as
+Pt,STAR,χ
+=
+ ∞
+0
+ ∞
+0
+fBR(r1)fRU (r2)
+¯kr −1
+m=0
+(−1)m
+m!
+×
+ ∂m
+∂xm LIt (st,χx)e x p (−st,χn0
+2x)
+
+x=1
+dr1dr2, (B.2)
+where st,χ = τ∗
+t (r1r2)α r
+θrβχ PBCr
+.
+For simplicity, We denote DTχ = θI τ∗
+t βT
+θrβχ
+and DRχ =
+θI τ∗
+t βR
+θrβχ
+. Then we plug (3) and (20) into (B.2). After some
+simple algebraic manipulations, the coverage probability is
+derived as
+Pt,STAR,χ
+=
+ ∞
+0
+ ∞
+0
+2πλBr1fRU (r2)
+×
+¯kr −1
+m=0
+(−1)m
+m!
+ ∂m
+∂xm exp (Vχ(x))
+
+x=1
+dr1dr2, (B.3)
+where
+Vχ(x)= −st,χn02x − 1
+2πλBr12ξ0 (1,αr,DTχ; x)
+− 1
+2πλBr12ξ0 (1,αr,DRχ; x). (B.4)
+Now let us focus on the high-order derivatives of the
+composite function exp (Vχ(x)). According to Faà di Bruno’s
+formula [41], we have
+∂m
+∂xm exp (Vχ(x))
+LIt (s)= EΦB
+⎡
+⎣
+m∈ΦT
+B \i
+E|ht|2
+
+exp
+
+−sβTPBL(k)
+t,m|ht|2
+
+⎤
+⎦
+
+ 
+ 
+Transmissive Interference
+EΦB
+⎡
+⎣
+m∈ΦR
+B \i
+E|ht |2
+
+exp
+
+−sβRPBL(k)
+t,m|ht|2
+
+⎤
+⎦
+
+ 
+ 
+Reﬂective Interference
+(a)
+=
+
+χ∈{T,R}
+exp
+
+−πλB
+ ∞
+rt
+
+1 − E|˜ht |2
+
+exp
+
+−sθICrβχPB (rdt)−αr
+|˜ht|2
+
+rdr
+
+(b)
+=
+
+χ∈{T,R}
+exp
+
+−πλB
+ ∞
+rt
+
+1 −
+
+1+ sθICrβχPB (rdt)−αr
+−1
+rdr
+
+(A.1)
+===PAGE 14===
+5642 IEEE TRANSACTIONS ON COMMUNICATIONS, VOL. 70, NO. 8, AUGUST 2022
+=
+m
+l=0
+exp (Vχ(x))(l) Bm,l
+
+V (1)
+χ (x),...,V (m−l+1)
+χ (x)
+
+(a)
+=e x p (Vχ(x)) Bm
+
+V (1)
+χ (x),...,V (m)
+χ (x)
+
+, (B.5)
+where Bm (x1,...,x m) is the mth complete Bell polyno-
+mial. Bm,l (x1,...,x m−l+1) is the incomplete Bell poly-
+nomial. (a) is obtained by combining the fact that
+exp(x)(m) =e x p (x) and the property that Bm (x1,...,x m)= m
+l=1 Bm,l (x1,...,x m−l+1).
+By applying [42, eq. 15.5.2], the mth derivative of Vχ(x)
+has the following closed form
+V (m)
+χ (x)= −Δ(m) − 1
+2πλBr12ξm
+
+1,αr,D T
+χ ; x
+
+− 1
+2πλBr1
+2ξm
+
+1,αr,D R
+χ ; x
+
+, (B.6)
+where Δ(0) = st,χn02x, Δ(1) = st,χn02,a n dΔ(m) =0 when
+m ≥ 2.
+According to the location relationship among the typical
+UE, the assisted STAR-RIS, and the serving BS, if the STAR-
+RIS aided link is transmissive, the BS can be only located in
+the half part of the considered plane R
+2 split by the STAR-RIS
+and vice versa. Therefore, the overall coverage probability of
+the typical UE is expressed as
+Pt,STAR = 1
+2Pt,STAR, T + 1
+2Pt,STAR, R. (B.7)
+Then, the proof is completed.
+APPENDIX C
+PROOF OF COROLLARY 2
+Let us denote β = βT =1 − βR.S i n c ez makes no
+difference here, we denote Vχ(x)  Vχ(z,x ). We denote c0 =
+τ∗
+t (r1r2)α r n02
+θrPB Cr
+. By substituting sχ = τ∗
+t (r1r2)α r
+θrβχ PB Cr
+into (B.4),
+Vχ(x) is rewritten as
+Vχ(x; β)= − c0x
+βχ
+− 1
+2πr12λBξ0
+
+1,αr, θIτ∗
+t xz
+θr
+; β
+βχ
+
+− 1
+2πr12λBξ0
+
+1,αr, θIτ∗
+t xz
+θr
+; (1 − β)
+βχ
+
+. (C.1)
+To ﬁnd the optimal energy splitting coefﬁcient for the
+coverage probability, we take the derivative of Pt,STAR with
+respect to β
+∂
+∂βPt,STAR
+= ∂
+∂β
+ ∞
+0
+ ∞
+0
+πλBr1fRU (r2)
+×
+kr −1
+m=0
+(−1)m
+m!
+ ∂m
+∂xm exp (VT(x; β)+ VR(x; β))
+
+x=1
+dr1dr2
+(a)
+=
+ ∞
+0
+ ∞
+0
+πλBr1fRU (r2)
+×
+kr −1
+m=0
+(−1)m
+m!
+×
+ ∂m
+∂xm
+∂
+∂βexp (VT(x; β)+ VR(x; β))
+
+x=1
+dr1dr2.
+(C.2)
+where (a) utilizes the fact that the high-order derivatives of
+exp( Vχ(x; β)) are continuous, and hence the operators of
+different partial derivatives are interchangeable.
+Now let us calculate the ﬁrst derivative in (C.2), we have
+∂
+∂βexp (VT(x; β)+ VR(x; β))
+ ∂
+∂βexp (V (x; β)) = exp (V (x; β)) B1
+
+V (1)(x; β)
+
+=e x p (V (x; β))
+
+−c0x
+ 1
+(1 − β)2 − 1
+β2
+
++ πr12λB
+β2 ξ1
+
+kr,αr,τ∗
+t x; 1 − β
+β
+
+− πr12λB
+(1 − β)2 ξ1
+
+kr,αr,τ∗
+t x; β
+1 − β
+
+. (C.3)
+It can be observed that when β = 1
+2 , ∂
+∂β Pt,STAR =0 .
+Moreover, when β → 1
+2
+−
+, ∂
+∂β Pt,STAR > 0,a n dw h e n
+β → 1
+2
++
+, ∂
+∂β Pt,STAR < 0. Thus, Pt,STAR is maximized when
+βT = βR = 1
+2 .
+APPENDIX D
+PROOF OF THEOREM 3
+If γt→ c >τ c holds, we have γt >a tτ∗
+c .
+Therefore, (41) can be rewritten as Rt,STAR =!
+z>atτ∗
+c
+log2 (1 +γt) ∂
+∂z (1 − P (γt >z ))dz. We denote
+¯Ft(z)= P (γt >z ), which represents the CCDF of the
+decoding SINR for the typical UE. Then we can calculate
+Rt,STAR = −
+ ∞
+atτ∗c
+ z
+0
+1
+ln 2(1 +x)dx ∂
+∂z
+¯Ft,STAR (z)dz
+(a)
+= − 1
+ln 2
+ atτ∗
+c
+0
+1
+1+ x
+ ∞
+atτ∗c
+∂
+∂z
+¯Ft,STAR (z)dzdx
+− 1
+ln 2
+ ∞
+atτ∗c
+1
+1+ x
+ ∞
+x
+∂
+∂z
+¯Ft,STAR (z)dzdx
+(b)
+=l o g2 (1 +atτ∗
+c ) ¯Ft,STAR (atτ∗
+c )
++ 1
+ln 2
+ ∞
+atτ∗c
+¯Ft,STAR (x)
+1+ x dx, (D.1)
+where (a) is obtained by exchanging the order of integration.
+(b) is obtained by using the fact that lim
+z→∞
+¯Ft,STAR (z)=0 .
+Now we calculate ¯Ft,STAR (z). Based on (9), we have
+¯Ft,STAR (z)
+= 1
+2 ×
+
+χ∈{T,R}
+ ∞
+0
+ ∞
+0
+P
+×
+	
+|ht|2 >
+
+It + n02
+z
+atβχPBCr(r1r2)−αr
+
+dr1dr2. (D.2)
+By utilizing the same proof as Theorem 1, we can
+obtain (42). This proof is completed.
+REFERENCES
+[1] P. Yang, Y . Xiao, M. Xiao, and S. Li, “6G wireless communications:
+Vision and potential techniques,” IEEE Netw., vol. 33, no. 4, pp. 70–75,
+Jul./Aug. 2019.
+===PAGE 15===
+XIE et al. : STAR-RIS AIDED NOMA IN MULTICELL NETWORKS: A GENERAL ANALYTICAL FRAMEWORK 5643
+[2] C. Huang, A. Zappone, G. C. Ale xandropoulos, M. Debbah, and
+C. Yuen, “Reconﬁgurable intelligent surfaces for energy efﬁciency in
+wireless communication,” IEEE Trans. Wireless Commun., vol. 18, no. 8,
+pp. 4157–4170, Aug. 2019.
+[3] M. D. Renzo et al., “Smart radio environments empowered by reconﬁg-
+urable intelligent surfaces: How it works, state of research, and the road
+ahead,” IEEE J. Sel. Areas Commun. , vol. 38, no. 11, pp. 2450–2525,
+Jul. 2020.
+[4] Q. Wu and R. Zhang, “Towards smar t and reconﬁgurable environment:
+Intelligent reﬂecting surface aided wireless network,” IEEE Commun.
+Mag., vol. 58, no. 1, pp. 106–112, Nov. 2019.
+[5] Y . Liu et al., “Reconﬁgurable intelligent surfaces: Principles and oppor-
+tunities,” IEEE Commun. Surveys Tuts. , vol. 23, no. 3, pp. 1546–1577,
+3rd Quart., 2021.
+[6] Y . Liu et al., “STAR: Simultaneous transmission and reﬂection for 360
+◦
+coverage by intelligent surfaces,” IEEE Wireless Commun. , vol. 28,
+no. 6, pp. 102–109, Dec. 2021.
+[7] X. Mu, Y . Liu, L. Guo, J. Lin, and R. Schober, “Simultaneously transmit-
+ting and reﬂecting (STAR) RIS ai ded wireless communications,” IEEE
+Trans. Wireless Commun. , vol. 21, no. 5, pp. 3083–3098, May 2022.
+[8] H. Zhang et al., “Intelligent omni-surfaces for full-dimensional wireless
+communications: Principles, t echnology, and implementation,” IEEE
+Commun. Mag., vol. 60, no. 2, pp. 39–45, Feb. 2022.
+[9] Z. Ding, Z. Yang, P. Fan, and H. V . Poor, “On the performance of
+non-orthogonal multiple access in 5G systems with randomly deployed
+users,” IEEE Signal Process. Lett. , vol. 21, no. 12, pp. 1501–1505,
+Dec. 2014.
+[10] S. M. R. Islam, N. Avazov, O. A. Dobre, and K.-S. Kwak, “Power-
+domain non-orthogonal multiple access (NOMA) in 5G systems: Poten-
+tials and challenges,” IEEE Commun. Surveys Tuts. , vol. 19, no. 2,
+pp. 721–742, 2nd Quart., 2017.
+[11] O. Özdogan, E. Björnson, and E. G. Larsson, “Intelligent reﬂecting
+surfaces: Physics, propagation, and pathloss modeling,” IEEE Wireless
+Commun. Lett. , vol. 9, no. 5, pp. 581–585, May 2020.
+[12] W. Tang et al., “Wireless communications with reconﬁgurable intelligent
+surface: Path loss modeling and experimental measurement,” IEEE
+Trans. Wireless Commun. , vol. 20, no. 1, pp. 421–439, Jan. 2021.
+[13] S. Zeng et al. , “Reconﬁgurable intelligent surfaces in 6G: Reﬂec-
+tive, transmissive, or both?” IEEE Commun. Lett. , vol. 25, no. 6,
+pp. 2063–2067, Jun. 2021.
+[14] J. Lyu and R. Zhang, “Spatial thr oughput characterization for intelligent
+reﬂecting surface aided multiuser system,” IEEE Wireless Commun.
+Lett., vol. 9, no. 6, pp. 834–838, Jun. 2020.
+[15] J. Xu, Y . Liu, X. Mu, and O. A. Dobre, “STAR-RISs: Simultaneous
+transmitting and reﬂecting reconﬁgurable intelligent surfaces,” IEEE
+Commun. Lett. , vol. 25, no. 9, pp. 3134–3138, Sep. 2021.
+[16] C. Zhang, W. Yi, Y . Liu, Z. Ding, and L. Song, “STAR-IOS aided
+NOMA networks: Channel model approximation and performance
+analysis,” IEEE Trans. Wireless Commun. , early access, Feb. 28, 2022,
+doi: 10.1109/TWC.2022.3152703.
+[17] H. Ibrahim, H. Tabassum, and U. T . Nguyen, “Exact coverage analysis of
+intelligent reﬂecting surfaces with Nakagami-M channels,” IEEE Trans.
+V eh. Technol., vol. 70, no. 1, pp. 1072–1076, Jan. 2021.
+[18] X. Gao, W. Yi, A. Agapitos, H. Wang, and Y . Liu, “Coverage and
+capacity optimization in STAR-RISs assisted networks: A machine
+learning approach,” 2022, arXiv:2204.06390.
+[19] H. Xie, J. Xu, and Y .-F. Liu, “Max-min fairness in IRS-aided multi-cell
+MISO systems with joint transmit and reﬂective beamforming,” IEEE
+Trans. Wireless Commun. , vol. 20, no. 2, pp. 1379–1393, Feb. 2021.
+[20] W. Mei and R. Zhang, “Joint base station-IRS-user association in
+multi-IRS-aided wireless network,” in Proc. GLOBECOM IEEE Global
+Commun. Conf. , Dec. 2020, pp. 1–6.
+[21] Z. Zhang and L. Dai, “Capacity improvement in wideband recon-
+ﬁgurable intelligent surface- aided cell-free network,” in Proc. IEEE
+21st Int. Workshop Signal Process. Adv. Wireless Commun. (SPAWC) ,
+May 2020, pp. 1–5.
+[22] W. Yi, Y . Liu, and A. Nallanathan, “Modeling and analysis of D2D
+millimeter-wave networks with Poisson cluster processes,” IEEE Trans.
+Commun., vol. 65, no. 12, pp. 5574–5588, Dec. 2017.
+[23] J. Lyu and R. Zhang, “Hybrid active/passive wireless network aided by
+intelligent reﬂecting surface: System modeling and performance analy-
+sis,” IEEE Trans. Wireless Commun. , vol. 20, no. 11, pp. 7196–7212,
+Nov. 2021.
+[24] C. Zhang, W. Yi, Y . Liu, K. Yang, and Z. Ding, “Reconﬁgurable
+intelligent surfaces aided multi-cell NOMA networks: A stochastic
+geometry model,” IEEE Trans. Commun. , vol. 70, no. 2, pp. 951–966,
+Feb. 2022.
+[25] Z. Xie, W. Yi, X. Wu, Y . Liu, and A. Nallanathan, “Modeling and
+coverage analysis for RIS-aided NOMA transmissions in heterogeneous
+networks,” 2021, arXiv:2104.13182.
+[26] M. D. Renzo, F. H. Danufane, X. Xi, J. de Rosny, and S. Tretyakov,
+“Analytical modeling of the path-loss for reconﬁgurable intelligent
+surfaces—Anomalous mirror or scatterer,” in Proc. IEEE 21st Int.
+Workshop Signal Process. Adv. Wireless Commun. (SPAWC), May 2020,
+pp. 1–5.
+[27] S. Zeng, H. Zhang, B. Di, Z. Han, and L. Song, “Reconﬁgurable
+intelligent surface (RIS) assisted wireless coverage extension: RIS
+orientation and location optimization,” IEEE Commun. Lett. , vol. 25,
+no. 1, pp. 269–273, Jan. 2021.
+[28] Y . Xiu et al. , “Reconﬁgurable intelligent surfaces aided mmWave
+NOMA: Joint power allocation, phase shifts, and hybrid beamform-
+ing optimization,” IEEE Trans. Wireless Commun. , vol. 20, no. 12,
+pp. 8393–8409, Dec. 2021.
+[29] X. Xie, F. Fang, and Z. Ding, “Joint optimization of beamforming,
+phase-shifting and power allocation in a multi-cluster IRS-NOMA
+network,” IEEE Trans. Veh. Technol. , vol. 70, no. 8, pp. 7705–7717,
+Aug. 2021.
+[30] M. Fu, Y . Zhou, Y . Shi, and K. B. Letaief, “Reconﬁgurable intelligent
+surface empowered downlink non-orthogonal multiple access,” IEEE
+Trans. Commun., vol. 69, no. 6, pp. 3802–3817, Jun. 2021.
+[31] T. Hou, Y . Liu, Z. Song, X. Sun, Y . Chen, and L. Hanzo, “Reconﬁg-
+urable intelligent surface aided NOMA networks,” IEEE J. Sel. Areas
+Commun., vol. 38, no. 11, pp. 2575–2588, Nov. 2020.
+[32] M. Elhattab, M.-A. Arfaoui, C. A ssi, and A. Ghrayeb, “Reconﬁgurable
+intelligent surface assisted coordinated multipoint in downlink NOMA
+networks,” IEEE Commun. Lett. , vol. 25, no. 2, pp. 632–636, Feb. 2021.
+[33] J. Zuo, Y . Liu, Z. Ding, L. Song, and H. V . Poor, “Joint design for
+simultaneously transmitting and reﬂecting (STAR) RIS assisted NOMA
+systems,” 2021, arXiv:2106.03001.
+[ 3 4 ] W .N i ,Y .L i u ,Y .C .E l d a r ,Z .Y a n g ,a n dH .T i a n ,“ S T A R - R I Se n a b l e d
+heterogeneous networks: Ubiquitous NOMA communication and perva-
+sive federated learning,” 2021, arXiv:2106.08592.
+[35] E. Björnson and L. Sanguinetti, “Rayleigh fading modeling and channel
+hardening for reconﬁgurable intelligent surfaces,” IEEE Wireless Com-
+mun. Lett. , vol. 10, no. 4, pp. 830–834, Apr. 2021.
+[36] Z. Ding, R. Schober, and H. V . Poor, “Unveiling the importance of SIC
+in NOMA systems—Part 1: State of the art and recent ﬁndings,” IEEE
+Commun. Lett. , vol. 24, no. 11, pp. 2373–2377, Nov. 2020.
+[37] J. Xu et al., “Simultaneously transmitting and reﬂecting intelligent omni-
+surfaces: Modeling and implementation,” IEEE V eh. Technol. Mag. ,
+vol. 17, no. 2, pp. 46–54, Jun. 2022, doi: 10.1109/MVT.2022.3157069.
+[38] J. G. Andrews, F. Baccelli, and R. K. Ganti, “A tractable approach to
+coverage and rate in cellular networks,” IEEE Trans. Commun. , vol. 59,
+no. 11, pp. 3122–3134, Nov. 2011.
+[39] H. Alzer, “On some inequalities for the incomplete gamma function,”
+Math. Comput. , vol. 66, pp. 771–778, Apr. 1997.
+[40] M. Di Renzo and P. Guan, “Stocha stic geometry modeling of coverage
+and rate of cellular networks using the Gil–Pelaez inversion theorem,”
+IEEE Commun. Lett. , vol. 18, no. 9, pp. 1575–1578, Sep. 2014.
+[41] K. Cho, J. Lee, and C. G. Kang, “Stochastic geometry-based coverage
+and rate analysis under Nakagami & log-normal composite fading
+channel for downlink cellular networks,” IEEE Commun. Lett. , vol. 21,
+no. 6, pp. 1437–1440, Jun. 2017.
+[42] F. Olver, D. Lozier, R. Boisvert, and C. Clark, The NIST Handbook of
+Mathematical Functions. New York, NY , USA: Cambridge Univ. Press,
+2010.
+Ziyi Xie (Student Member, IEEE) r eceived the
+B.E. degree in communication engineering from the
+School of Electronics and Information Engineer-
+ing, Harbin Institute of Technology (HIT), Harbin,
+China, in 2018, where she is currently pursuing the
+Ph.D. degree. She is also a Research Associate with
+the School of Electronic Engineering and Computer
+Science, Queen Mary University of London, since
+January 2022. Her research interests include perfor-
+mance analysis, reconﬁgurable intelligent surfaces,
+and next generation multiple access.
+===PAGE 16===
+5644 IEEE TRANSACTIONS ON COMMUNICATIONS, VOL. 70, NO. 8, AUGUST 2022
+Wenqiang Yi (Member, IEEE) r eceived the Ph.D.
+degree in electrical engineering from the Queen
+Mary University of London, U.K., in 2020.
+He has been a Post-Doctoral Researcher with the
+Communication Systems Research Group, School
+of Electronic Engineering and Computer Science,
+Queen Mary University of London, since 2020. His
+research interests include NGMA, millimetre-wave
+communications, stochastic geometry, and reinforce-
+ment learning. He received the Exemplary Reviewer
+of the IEEE C
+OMMUNICATION LETTERS and the
+IEEE T RANSACTIONS ON COMMUNICATIONS in 2019 and 2020. He has
+served as a TPC Member for many IEEE conferences, such as GLOBECOM
+and VTC. He serves as the Secretary of the Special Interest Group on Next
+Generation Multiple Access (NGMA) by the SPCC Technical Committee.
+He also serves as the Secretary of Emerging Technologies Initiatives on
+NGMA by the Emerging Technologies Committee.
+Xuanli Wu (Member, IEEE) r eceived the Ph.D.
+degree in communication and information system
+from the Harbin Institute of Technology, Harbin,
+China, in 2008. He is currently a Professor with
+the School of Electronic and Information Engineer-
+ing, Harbin Institute of Technology. His research
+interests include cooperative communications, ultra-
+dense networks, physical layer security, and recon-
+ﬁgurable intelligent surface technology. He is the
+Chair of IEEE Harbin VTS Chapter and was also
+a TPC Member for many international conferences,
+including the IEEE ICC, IEEE GLOBECOM, IEEE VTC, IEEE INFOCOM,
+IEEE WCNC, and IEEE PIMRC.
+Yuanwei Liu (Senior Member, IEEE) r eceived the
+B.S. and M.S. degrees from the Beijing University
+of Posts and Telecommunications in 2011 and 2014,
+respectively, and the Ph.D. degree in electrical engi-
+neering from the Queen Mary University of London,
+U.K., in 2016.
+He was with the Department of Informatics, King’s
+College London, from 2016 to 2017, where he
+was a Post-Doctoral Research Fellow. He has been
+a Senior Lecturer (Associate Professor) with the
+School of Electronic Engineering and Computer
+Science, Queen Mary University of London, since August 2021, where he
+was a Lecturer (Assistant Professor) from 2017 to 2021. His research interests
+include non-orthogonal multiple access, r econﬁgurable intelligent surface,
+integrated sensing and communications, and machine learning. He is a Web of
+Science Highly Cited Researcher 2021, an IEEE Vehicular Technology Society
+Distinguished Lecturer, and the Acad emic Chair for the Next Generation
+Multiple Access Emerging Technology Initiative. He received the IEEE Com-
+Soc Outstanding Young Researcher Award for EMEA in 2020. He received
+the 2020 IEEE Signal Processing and Computing for Communications (SPCC)
+Technical Early Achievement Award and the IEEE Communication Theory
+Technical Committee (CTTC) 2021 Early Achievement Award. He also
+received the IEEE ComSoc Outstanding Nominee for Best Young Profession-
+als Award in 2021. He serves as the Publicity Co-Chair for VTC 2019-Fall, the
+Symposium Co-Chair for Cognitive Radio and AI-Enabled Networks for IEEE
+GLOBECOM 2022 and Communication Theory for IEEE GLOBECOM 2023.
+He serves as the Chair for Special Interest Group (SIG) in SPCC Technical
+Committee on signal processing Techniques for next generation multiple
+access and the Vice-Chair of SIG WTC on Reconﬁgurable Intelligent Surfaces
+for Smart Radio Environments. He serves as a Senior Editor of IEEE C
+OMMU -
+NICATIONS LETTERS ,a nE d i t o ro ft h eI E E ETRANSACTIONS ON WIRELESS
+COMMUNICATIONS and the IEEE T RANSACTIONS ON COMMUNICATIONS .
+He serves as a Guest Editor for IEEE J OURNAL ON SELECTED AREAS IN
+COMMUNICATIONS on Next Generation Multiple Access, IEEE J OURNAL OF
+SELECTED TOPICS IN SIGNAL PROCESSING on Signal Processing Advances
+for Non-Orthogonal Multiple Access, and IEEE Network on Next Generation
+Multiple Access for 6G.
+Arumugam Nallanathan (Fellow, IEEE) has been
+a Professor of wireless communications and Head of
+the Communication Systems Research (CSR) Group,
+School of Electronic Engineering and Computer
+Science, Queen Mary University of London, since
+September 2017. He was with the Department of
+Informatics, King’s College London, from December
+2007 to August 2017, where he was a Professor of
+wireless communications from April 2013 to August
+2017 and a Visiting Professor in September 2017.
+He was an Assistant Professor with the Department
+of Electrical and Computer Engineeri ng, National University of Singapore,
+from August 2000 to December 2007. His research interests include artiﬁcial
+intelligence for wireless systems, beyond 5G wireless networks, the Internet
+of Things (IoT), and molecular comm unications. He published more than
+500 technical papers in scientiﬁc jour nals and international conferences.
+Prof. Nallanathan was a co-recipien t of the Best Paper Awards presented
+at the IEEE International Conference on Communications 2016 (ICC 2016),
+IEEE Global Communications Conference 2017 (GLOBECOM 2017), and
+IEEE Vehicular Technology Conference 2018 (VTC 2018). He was also a
+co-recipient of the IEEE Communications Society Leonard G. Abraham Prize
+in 2022. He is an IEEE Distinguished Lecturer. He has been selected as
+a Web of Science Highly Cited Researcher in 2016 and AI 2000 Internet
+of Things Most Inﬂuential Scholar in 2020. He served as the Chair for
+the Signal Processing and Communication Electronics Technical Committee
+of IEEE Communications Society and the Technical Program Chair and a
+member of Technical Program Committees in numerous IEEE conferences.
+He received the IEEE Communications Society SPCE Outstanding Service
+Award 2012 and IEEE Communications So ciety RCC Outstanding Service
+Award 2014. He is the Editor-at-Large of IEEE T
+RANSACTIONS ON COM -
+MUNICATIONS and a Senior Editor of IEEE W IRELESS COMMUNICATIONS
+LETTERS . He was an Editor of IEEE T RANSACTIONS ON WIRELESS
+COMMUNICATIONS (2006–2011), IEEE T RANSACTIONS ON VEHICULAR
+TECHNOLOGY (2006–2017), and IEEE S IGNAL PROCESSING LETTERS .
